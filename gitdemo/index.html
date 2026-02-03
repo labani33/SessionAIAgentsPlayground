@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Role Portal - Builder | Owner | Broker | Workers | Students | Teachers</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#111b2f;
+      --panel2:#0f1730;
+      --text:#eaf0ff;
+      --muted:#b7c3e6;
+      --accent:#6aa9ff;
+      --accent2:#7cf5d2;
+      --danger:#ff6a6a;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 16px 35px rgba(0,0,0,.35);
+      --radius: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    body{
+      margin:0;
+      background: radial-gradient(1200px 900px at 20% 10%, #172a5a 0%, var(--bg) 55%),
+                  radial-gradient(900px 700px at 90% 10%, #0b3b4a 0%, var(--bg) 55%);
+      color:var(--text);
+      min-height:100vh;
+    }
+    header{
+      max-width: 1100px;
+      margin: 28px auto 14px;
+      padding: 0 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    h1{
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .top-actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor:pointer;
+      transition: .2s;
+      user-select:none;
+    }
+    .pill:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      padding: 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .tab{
+      padding: 10px 14px;
+      border-radius: 12px;
+      border:1px solid transparent;
+      cursor:pointer;
+      color: var(--muted);
+      background: transparent;
+      transition: .2s;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .tab:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .tab.active{
+      background: linear-gradient(135deg, rgba(106,169,255,.25), rgba(124,245,210,.18));
+      border-color: rgba(106,169,255,.35);
+      color: var(--text);
+    }
+
+    .grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding: 16px 16px 10px;
+      background: rgba(0,0,0,.12);
+      border-bottom: 1px solid var(--border);
+    }
+    .card .head h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+    .card .head p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .card .body{
+      padding: 16px;
+    }
+
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 680px){
+      form{ grid-template-columns: 1fr; }
+    }
+
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      display:block;
+      margin: 0 0 6px;
+    }
+    input, select, textarea{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(15,23,48,.55);
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+    textarea{ min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(106,169,255,.55);
+      box-shadow: 0 0 0 4px rgba(106,169,255,.15);
+    }
+
+    .span-2{ grid-column: 1 / -1; }
+    .btnrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .btn{
+      padding: 11px 14px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor:pointer;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .btn.primary{
+      border-color: rgba(106,169,255,.55);
+      background: linear-gradient(135deg, rgba(106,169,255,.35), rgba(124,245,210,.18));
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .hint{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .info-list{
+      display:grid;
+      gap:10px;
+    }
+    .info{
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(15,23,48,.35);
+    }
+    .info h3{
+      margin:0;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .info p{
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .toast{
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(10,15,28,.75);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: .25s;
+      pointer-events:none;
+      max-width: 360px;
+      font-size: 13px;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+    footer{
+      max-width: 1100px;
+      margin: 14px auto 0;
+      padding: 0 16px 30px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+    code.kbd{
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Role Portal</h1>
+      <p class="subtitle">Builder • Owner • Broker • Workers • Students • Teachers</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="pill" id="exportBtn">Export JSON</div>
+    <div class="pill" id="clearBtn" style="border-color: rgba(255,106,106,.35);">Clear Saved</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Role Tabs"></div>
+
+  <div class="grid">
+    <section class="card" aria-live="polite">
+      <div class="head">
+        <h2 id="panelTitle">Builder</h2>
+        <p id="panelDesc">Enter details for the selected role.</p>
+      </div>
+
+      <div class="body">
+        <form id="roleForm"></form>
+        <p class="hint">
+          Tip: Your entries auto-save in the browser. Use <code class="kbd">Export JSON</code> to download.
+        </p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="head">
+        <h2>Role Guide</h2>
+        <p>Examples of “various” subtypes for Workers, Students, and Teachers.</p>
+      </div>
+      <div class="body">
+        <div class="info-list" id="roleGuide"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  Built as a simple template. If you want login/registration + database (Node/Java/PHP), tell me and I’ll generate it.
+</footer>
+
+<script>
+  // ---- Role configuration (edit freely) ----
+  const ROLE_CONFIG = [
+    {
+      key: "builder",
+      name: "Builder",
+      desc: "Capture builder / construction company details.",
+      fields: [
+        { id:"companyName", label:"Company / Builder Name", type:"text", required:true },
+        { id:"contactName", label:"Contact Person", type:"text", required:true },
+        { id:"phone", label:"Phone", type:"tel" },
+        { id:"email", label:"Email", type:"email" },
+        { id:"projectName", label:"Project Name", type:"text" },
+        { id:"location", label:"Project Location", type:"text" },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    },
+    {
+      key: "owner",
+      name: "Owner",
+      desc: "Owner profile and property details.",
+      fields: [
+        { id:"ownerName", label:"Owner Name", type:"text", required:true },
+        { id:"phone", label:"Phone", type:"tel" },
+        { id:"email", label:"Email", type:"email" },
+        { id:"propertyType", label:"Property Type", type:"select",
+          options:["Apartment", "Independent House", "Plot/Land", "Commercial", "Other"]
+        },
+        { id:"address", label:"Property Address", type:"text", span2:true },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    },
+    {
+      key: "broker",
+      name: "Broker",
+      desc: "Broker / agent details and specialization.",
+      fields: [
+        { id:"brokerName", label:"Broker Name", type:"text", required:true },
+        { id:"agency", label:"Agency / Firm", type:"text" },
+        { id:"phone", label:"Phone", type:"tel" },
+        { id:"email", label:"Email", type:"email" },
+        { id:"specialization", label:"Specialization", type:"select",
+          options:["Residential", "Commercial", "Rentals", "Luxury", "Land/Plots", "Other"]
+        },
+        { id:"coverageArea", label:"Coverage Area", type:"text" },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    },
+    {
+      key: "workers",
+      name: "Workers",
+      desc: "Various workers and their skills / availability.",
+      fields: [
+        { id:"workerName", label:"Worker Name", type:"text", required:true },
+        { id:"workerType", label:"Worker Type", type:"select",
+          options:["Mason", "Carpenter", "Electrician", "Plumber", "Painter", "Welder", "Helper", "Tiles/Flooring", "Other"]
+        },
+        { id:"experience", label:"Experience (Years)", type:"number" },
+        { id:"dailyWage", label:"Daily Wage", type:"number" },
+        { id:"availability", label:"Availability", type:"select",
+          options:["Available Now", "Within 1 Week", "Within 1 Month", "Not Available"]
+        },
+        { id:"location", label:"Work Location/Area", type:"text" },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    },
+    {
+      key: "students",
+      name: "Students",
+      desc: "Various students and their course/grade info.",
+      fields: [
+        { id:"studentName", label:"Student Name", type:"text", required:true },
+        { id:"studentType", label:"Student Type", type:"select",
+          options:["School", "PUC/Pre-University", "Undergraduate", "Postgraduate", "Diploma", "Online Course", "Other"]
+        },
+        { id:"grade", label:"Grade/Class/Year", type:"text" },
+        { id:"institution", label:"Institution", type:"text" },
+        { id:"email", label:"Email", type:"email" },
+        { id:"phone", label:"Phone", type:"tel" },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    },
+    {
+      key: "teachers",
+      name: "Teachers",
+      desc: "Various teachers and their subject expertise.",
+      fields: [
+        { id:"teacherName", label:"Teacher Name", type:"text", required:true },
+        { id:"teacherType", label:"Teacher Type", type:"select",
+          options:["Primary", "Secondary", "PUC", "College/University", "Tutor", "Coaching Faculty", "Other"]
+        },
+        { id:"subject", label:"Subject/Specialization", type:"text", required:true },
+        { id:"experience", label:"Experience (Years)", type:"number" },
+        { id:"email", label:"Email", type:"email" },
+        { id:"phone", label:"Phone", type:"tel" },
+        { id:"notes", label:"Notes", type:"textarea", span2:true }
+      ]
+    }
+  ];
+
+  // ---- UI Elements ----
+  const tabsEl = document.getElementById("tabs");
+  const roleForm = document.getElementById("roleForm");
+  const panelTitle = document.getElementById("panelTitle");
+  const panelDesc = document.getElementById("panelDesc");
+  const roleGuide = document.getElementById("roleGuide");
+  const toast = document.getElementById("toast");
+
+  const STORAGE_KEY = "rolePortalData.v1";
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  let activeRole = ROLE_CONFIG[0].key;
+
+  // ---- Toast ----
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(()=> toast.classList.remove("show"), 2200);
+  }
+
+  // ---- Tabs ----
+  function renderTabs(){
+    tabsEl.innerHTML = "";
+    ROLE_CONFIG.forEach(r=>{
+      const b = document.createElement("button");
+      b.className = "tab" + (r.key===activeRole ? " active":"");
+      b.textContent = r.name;
+      b.type = "button";
+      b.onclick = () => { activeRole = r.key; renderTabs(); renderPanel(); };
+      tabsEl.appendChild(b);
+    });
+  }
+
+  // ---- Role Guide ----
+  function renderGuide(){
+    const guide = [
+      { title:"Workers (examples)", text:"Mason, Carpenter, Electrician, Plumber, Painter, Welder, Helper, Tiles/Flooring." },
+      { title:"Students (examples)", text:"School, PUC, UG, PG, Diploma, Online Course students." },
+      { title:"Teachers (examples)", text:"Primary, Secondary, PUC, University, Tutor, Coaching faculty." },
+    ];
+    roleGuide.innerHTML = "";
+    guide.forEach(g=>{
+      const d = document.createElement("div");
+      d.className = "info";
+      d.innerHTML = `<h3>${g.title}</h3><p>${g.text}</p>`;
+      roleGuide.appendChild(d);
+    });
+  }
+
+  // ---- Form Builder ----
+  function makeField(field, roleKey){
+    const wrapper = document.createElement("div");
+    if(field.span2) wrapper.classList.add("span-2");
+
+    const id = `${roleKey}_${field.id}`;
+    const label = document.createElement("label");
+    label.setAttribute("for", id);
+    label.textContent = field.label + (field.required ? " *" : "");
+
+    let input;
+    if(field.type === "select"){
+      input = document.createElement("select");
+      (field.options || []).forEach(opt=>{
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        input.appendChild(o);
+      });
+    } else if(field.type === "textarea"){
+      input = document.createElement("textarea");
+    } else {
+      input = document.createElement("input");
+      input.type = field.type || "text";
+    }
+
+    input.id = id;
+    input.name = field.id;
+    if(field.required) input.required = true;
+
+    // load saved value
+    const saved = (state[roleKey] || {})[field.id];
+    if(saved !== undefined && saved !== null){
+      input.value = saved;
+    }
+
+    // autosave
+    input.addEventListener("input", ()=>{
+      state[roleKey] = state[roleKey] || {};
+      state[roleKey][field.id] = input.value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    });
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(input);
+    return wrapper;
+  }
+
+  function renderPanel(){
+    const role = ROLE_CONFIG.find(r=>r.key===activeRole);
+    panelTitle.textContent = role.name;
+    panelDesc.textContent = role.desc;
+
+    roleForm.innerHTML = "";
+    role.fields.forEach(f => roleForm.appendChild(makeField(f, role.key)));
+
+    // actions row
+    const actions = document.createElement("div");
+    actions.className = "span-2 btnrow";
+    actions.innerHTML = `
+      <button type="button" class="btn" id="resetRoleBtn">Reset ${role.name}</button>
+      <button type="button" class="btn primary" id="saveBtn">Save</button>
+    `;
+    roleForm.appendChild(actions);
+
+    document.getElementById("saveBtn").onclick = ()=>{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showToast(`${role.name} saved ✅`);
+    };
+
+    document.getElementById("resetRoleBtn").onclick = ()=>{
+      delete state[role.key];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showToast(`${role.name} reset 🧹`);
+      renderPanel();
+    };
+  }
+
+  // ---- Export / Clear ----
+  document.getElementById("exportBtn").onclick = ()=>{
+    const dataStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "role-portal-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Exported JSON 📦");
+  };
+
+  document.getElementById("clearBtn").onclick = ()=>{
+    localStorage.removeItem(STORAGE_KEY);
+    state = {};
+    showToast("All saved data cleared ❌");
+    renderPanel();
+  };
+
+  // ---- Init ----
+  renderTabs();
+  renderGuide();
+  renderPanel();
+</script>
+</body>
+</html>
+``
